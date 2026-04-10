@@ -1,33 +1,15 @@
-import { Fragment } from 'react/jsx-runtime';
-import { useFetch } from './hooks/useFetch';
+import { Routes, Route } from "react-router-dom";
 
-type Repository = {
-  full_name: string;
-  description: string;
+import { Repos } from "./pages/repos";
+import { Repo } from "./pages/repo";
+
+export function App() {
+
+  return(
+      <Routes>
+        <Route path="/" element={<Repos/>}/>
+        <Route path="/repos/*" element={<Repo/>} />
+      </Routes>
+  );
+
 }
-
-function App() {
-
-  const { data: repositories, isFetching } = useFetch<Repository[]>('/users/rui-kiamy-ramos/repos')
-
-
-  return (
-    <Fragment>
-      <ul>
-        {isFetching && <p>Carregando...</p>}
-
-        {repositories?.map(repo => {
-          return(
-            <li key={repo.full_name}>
-              <strong>{repo.full_name}</strong>
-              <p>{repo.description}</p>
-            </li>
-          )
-        }
-        )}
-      </ul>
-    </Fragment>
-  )
-}
-
-export default App;
